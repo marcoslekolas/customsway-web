@@ -28,7 +28,7 @@ Web estática (HTML, CSS y JS) sin dependencias ni compilación. Se sube tal cua
 
 ## Actualizar la web más adelante
 
-- Cambia el número `?v=20261216` de todos los `<link>` y `<script>` de los tres HTML por la fecha del día. Así nadie ve la versión antigua en caché.
+- Cambia el número `?v=...` de todos los `<link>` y `<script>` de los seis HTML (español en la raíz, inglés en `en/`) por la fecha del día. Así nadie ve la versión antigua en caché.
 - Sube los archivos cambiados al repositorio. GitHub Pages publica en 1-2 minutos.
 
 ## Si en vez de GitHub se usa un hosting con Apache o LiteSpeed
@@ -39,12 +39,13 @@ Web estática (HTML, CSS y JS) sin dependencias ni compilación. Se sube tal cua
 
 ## Antes de publicar
 
-- Completar en `aviso-legal.html` y `privacidad.html` los datos marcados como **[pendiente]**: CIF, domicilio social y datos del Registro Mercantil.
+- Completar en `aviso-legal.html`, `privacidad.html`, `en/legal-notice.html` y `en/privacy.html` los datos marcados como **[pendiente]** / **[pending]**: CIF, domicilio social y datos del Registro Mercantil.
 
 ## Contenido de la carpeta
 
 - `index.html`: página principal (servicios, método, marco normativo, oficinas, contacto).
 - `aviso-legal.html`, `privacidad.html`: páginas legales.
+- `en/`: versión en inglés (`index.html`, `legal-notice.html`, `privacy.html`). El selector ES/EN de la cabecera enlaza ambas.
 - `styles.css`, `main.js`, `lib/`: diseño y comportamiento (GSAP local, sin CDN).
 - `assets/img/`: logos en SVG sacados del brandbook, mapa de oficinas y favicon.
 - `assets/fonts/`: Montserrat alojada en el propio dominio (sin llamadas a Google, sin cookies).

@@ -2,6 +2,18 @@
   "use strict";
 
   var BRAND = window.__BRAND__ || { email: "aduana@customsway.eu" };
+  var EN = (document.documentElement.lang || "es").indexOf("en") === 0;
+  var TXT = EN ? {
+    openMenu: "Open menu", closeMenu: "Close menu",
+    formError: "Please check the highlighted fields and accept the privacy policy.",
+    formOk: "Your email app has opened. If it didn't, write to us at ",
+    subject: "Website enquiry"
+  } : {
+    openMenu: "Abrir menú", closeMenu: "Cerrar menú",
+    formError: "Revise los campos marcados y acepte la política de privacidad.",
+    formOk: "Se ha abierto su programa de correo. Si no aparece, escríbanos a ",
+    subject: "Consulta web"
+  };
   document.documentElement.classList.add("js");
 
   function safe(fn, name) {
@@ -27,7 +39,7 @@
       var hd = document.querySelector(".site-header");
       if (hd) hd.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      toggle.setAttribute("aria-label", open ? TXT.closeMenu : TXT.openMenu);
     }
     toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
@@ -146,7 +158,7 @@
       privacy.closest(".check").classList.toggle("has-error", !privacy.checked);
       if (!privacy.checked) ok = false;
       if (!ok) {
-        note.textContent = "Revise los campos marcados y acepte la política de privacidad.";
+        note.textContent = TXT.formError;
         note.className = "form-note is-error";
         return;
       }
@@ -154,10 +166,10 @@
       var email = document.getElementById("cf-email").value.trim();
       var topic = document.getElementById("cf-topic").value;
       var msg = document.getElementById("cf-msg").value.trim();
-      var subject = "Consulta web · " + topic + " · " + name;
+      var subject = TXT.subject + " · " + topic + " · " + name;
       var body = msg + "\n\n—\n" + name + "\n" + email;
       window.location.href = "mailto:" + BRAND.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      note.textContent = "Se ha abierto su programa de correo. Si no aparece, escríbanos a " + BRAND.email + ".";
+      note.textContent = TXT.formOk + BRAND.email + ".";
       note.className = "form-note is-ok";
     });
   }
