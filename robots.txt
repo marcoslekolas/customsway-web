@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://customsway.eu/sitemap.xml
