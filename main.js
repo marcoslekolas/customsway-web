@@ -24,6 +24,8 @@
     if (!toggle || !nav) return;
     function setOpen(open) {
       nav.classList.toggle("is-open", open);
+      var hd = document.querySelector(".site-header");
+      if (hd) hd.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     }
@@ -73,28 +75,32 @@
     }
   }
 
-  // ----- Profundidad del hero: parallax de la foto aérea, franjas y emblema -----
+  // ----- Profundidad del símbolo CW: capas que reaccionan al ratón y al scroll -----
   function initHeroDepth() {
     var hero = document.querySelector(".hero");
-    if (!hero) return;
+    var mark = document.querySelector(".hero-mark");
+    if (!hero || !mark) return;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (window.gsap && window.ScrollTrigger) {
-      var st = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
-      window.gsap.to(".hero-aerial", { yPercent: reduce ? 4 : 12, ease: "none", scrollTrigger: st });
-      window.gsap.to(".band-b", { x: reduce ? 20 : 80, ease: "none", scrollTrigger: st });
-      window.gsap.to(".band-c", { x: reduce ? -20 : -80, ease: "none", scrollTrigger: st });
-      window.gsap.to(".emblem-stage", { y: reduce ? -10 : -60, ease: "none", scrollTrigger: st });
+    var k = reduce ? 0.3 : 1;
+    function set(x, y) { mark.style.setProperty("--px", (x * k).toFixed(3)); mark.style.setProperty("--py", (y * k).toFixed(3)); }
+    if (window.matchMedia("(pointer: fine)").matches) {
+      hero.addEventListener("pointermove", function (e) {
+        var r = hero.getBoundingClientRect();
+        set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+      });
+      hero.addEventListener("pointerleave", function () { set(0, 0); });
     }
-    var stage = document.querySelector(".emblem-stage");
-    if (!stage || !window.matchMedia("(pointer: fine)").matches) return;
-    var max = reduce ? 4 : 12;
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      stage.style.transform = "rotateY(" + (x * max * 2).toFixed(2) + "deg) rotateX(" + (-y * max * 2).toFixed(2) + "deg)";
-    });
-    hero.addEventListener("pointerleave", function () { stage.style.transform = ""; });
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      window.requestAnimationFrame(function () {
+        var h = hero.offsetHeight || 1;
+        var p = Math.min(window.scrollY / h, 1);
+        if (window.matchMedia("(pointer: fine)").matches === false) set(0, -p * 1.2);
+        else mark.style.setProperty("--py", (-p * 1.4 * k).toFixed(3));
+        ticking = false;
+      });
+    }, { passive: true });
   }
 
   // ----- Tarjetas con inclinación 3D y brillo que sigue al ratón -----
