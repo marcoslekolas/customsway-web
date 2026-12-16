@@ -73,13 +73,53 @@
     }
   }
 
-  // ----- Parallax suave de las bandas del hero -----
-  function initHeroBands() {
-    if (!window.gsap || !window.ScrollTrigger) return;
+  // ----- Profundidad del hero: parallax de la foto aérea, franjas y emblema -----
+  function initHeroDepth() {
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var dist = reduce ? 20 : 60;
-    window.gsap.to(".band-a", { x: -dist, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    window.gsap.to(".band-b, .band-c", { x: dist, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (window.gsap && window.ScrollTrigger) {
+      var st = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
+      window.gsap.to(".hero-aerial", { yPercent: reduce ? 4 : 12, ease: "none", scrollTrigger: st });
+      window.gsap.to(".band-b", { x: reduce ? 20 : 80, ease: "none", scrollTrigger: st });
+      window.gsap.to(".band-c", { x: reduce ? -20 : -80, ease: "none", scrollTrigger: st });
+      window.gsap.to(".emblem-stage", { y: reduce ? -10 : -60, ease: "none", scrollTrigger: st });
+    }
+    var stage = document.querySelector(".emblem-stage");
+    if (!stage || !window.matchMedia("(pointer: fine)").matches) return;
+    var max = reduce ? 4 : 12;
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      stage.style.transform = "rotateY(" + (x * max * 2).toFixed(2) + "deg) rotateX(" + (-y * max * 2).toFixed(2) + "deg)";
+    });
+    hero.addEventListener("pointerleave", function () { stage.style.transform = ""; });
+  }
+
+  // ----- Tarjetas con inclinación 3D y brillo que sigue al ratón -----
+  function initTilt() {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    var cards = document.querySelectorAll("[data-tilt]");
+    Array.prototype.forEach.call(cards, function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        card.style.transform = "translateY(-6px) rotateX(" + ((0.5 - y) * 8).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 10).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  // ----- Marcas de agua del símbolo con parallax -----
+  function initWatermarks() {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".watermark"), function (el) {
+      window.gsap.fromTo(el, { y: 60, rotate: -4 }, { y: -60, rotate: 2, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+    });
   }
 
   // ----- Formulario: valida y abre el correo con el mensaje preparado -----
@@ -126,7 +166,9 @@
     safe(initNav, "nav");
     safe(initReveal, "reveal");
     safe(initRoute, "route");
-    safe(initHeroBands, "heroBands");
+    safe(initHeroDepth, "heroDepth");
+    safe(initTilt, "tilt");
+    safe(initWatermarks, "watermarks");
     safe(initForm, "form");
     safe(initYear, "year");
   }

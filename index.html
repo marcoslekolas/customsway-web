@@ -15,7 +15,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261216" />
+  <link rel="preload" href="assets/img/hero-aereo.webp" as="image" />
+  <link rel="stylesheet" href="styles.css?v=20261216b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +41,7 @@
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Customs Way, inicio">
-        <img src="assets/img/logo-navy.svg" alt="Customs Way" width="210" height="24" />
+        <img src="assets/img/logo-gradient.svg" alt="Customs Way" width="200" height="40" />
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Principal">
         <a href="#servicios">Servicios</a>
@@ -58,25 +59,42 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-aerial" src="assets/img/hero-aereo.webp" alt="" width="1000" height="1089" fetchpriority="high" />
+        <span class="glow glow-a"></span>
+        <span class="glow glow-b"></span>
+      </div>
       <div class="hero-bands" aria-hidden="true">
-        <span class="band band-a"></span>
         <span class="band band-b"></span>
         <span class="band band-c"></span>
       </div>
       <div class="wrap hero-inner">
-        <p class="eyebrow eyebrow-light reveal">Bahía de Algeciras · La Línea de la Concepción</p>
-        <h1 id="hero-title" class="hero-title reveal">
-          Representación aduanera<br />
-          <span class="hl">en el Estrecho.</span>
-        </h1>
-        <p class="hero-lead reveal">
-          Tramitamos, regularizamos y coordinamos cada operación de comercio exterior
-          en un único flujo de trabajo: desde el despacho y los regímenes aduaneros
-          hasta la ejecución física de la mercancía.
-        </p>
-        <div class="hero-cta reveal">
-          <a class="btn btn-light" href="#contacto">Solicitar una reunión</a>
-          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        <div class="hero-text">
+          <p class="eyebrow eyebrow-light reveal">Bahía de Algeciras · La Línea de la Concepción</p>
+          <h1 id="hero-title" class="hero-title reveal">
+            Representación aduanera
+            <span class="hl">en el Estrecho.</span>
+          </h1>
+          <p class="hero-lead reveal">
+            Tramitamos, regularizamos y coordinamos cada operación de comercio exterior
+            en un único flujo de trabajo: desde el despacho y los regímenes aduaneros
+            hasta la ejecución física de la mercancía.
+          </p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-light" href="#contacto">Solicitar una reunión</a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="emblem-stage">
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+            <span class="ring ring-3"></span>
+            <div class="emblem-card">
+              <img class="emblem-symbol" src="assets/img/cw-symbol-white.svg" alt="" width="356" height="204" />
+              <span class="emblem-word">CUSTOMS WAY</span>
+            </div>
+          </div>
         </div>
       </div>
       <div class="hero-route" aria-hidden="true">
@@ -92,6 +110,7 @@
 
     <!-- INTRO -->
     <section class="intro" aria-labelledby="intro-title">
+      <img class="watermark watermark-intro" src="assets/img/cw-symbol-gradient.svg" alt="" aria-hidden="true" width="356" height="204" loading="lazy" />
       <div class="wrap intro-grid">
         <div>
           <p class="eyebrow reveal">Quiénes somos</p>
@@ -126,42 +145,42 @@
           <h2 id="services-title" class="section-title reveal">Lo que resolvemos por usted ante la Aduana.</h2>
         </div>
         <div class="cards">
-          <article class="card reveal">
+          <article class="card reveal" data-tilt>
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M4 9h16"/></svg>
             </div>
             <h3>Representación aduanera</h3>
             <p>Presentación de declaraciones de importación y exportación, comunicación directa con la AEAT y seguimiento hasta el levante.</p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-tilt>
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg>
             </div>
             <h3>Depósitos y regímenes especiales</h3>
             <p>Depósito aduanero, perfeccionamiento activo y tránsito. Control de plazos, garantías y ultimación de cada régimen.</p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-tilt>
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/></svg>
             </div>
             <h3>Regularización fiscal</h3>
             <p>Liquidaciones, requerimientos, alegaciones y recursos. Regularizamos la situación de la mercancía con criterio técnico.</p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-tilt>
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
             </div>
             <h3>Operativa con Gibraltar</h3>
             <p>Gestión de mercancías por la frontera de La Línea y la Aduana Comercial de Campo Español, con el marco post-Brexit al día.</p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-tilt>
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M2 17h13V6H2z"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
             </div>
             <h3>Coordinación logística</h3>
             <p>Almacenaje, manipulación, transporte y avituallamiento marítimo del grupo, sincronizados con el estado aduanero de la carga.</p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-tilt>
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/><path d="M8 11h6M11 8v6"/></svg>
             </div>
@@ -280,6 +299,7 @@
 
     <!-- CONTACTO -->
     <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <img class="watermark watermark-contact" src="assets/img/cw-symbol-white.svg" alt="" aria-hidden="true" width="356" height="204" loading="lazy" />
       <div class="wrap contact-grid">
         <div class="contact-copy">
           <p class="eyebrow eyebrow-light reveal">Contacto</p>
@@ -352,9 +372,9 @@
     </div>
   </footer>
 
-  <script defer src="lib/gsap.min.js?v=20261216"></script>
-  <script defer src="lib/ScrollTrigger.min.js?v=20261216"></script>
-  <script defer src="lib/manifest.js?v=20261216"></script>
-  <script defer src="main.js?v=20261216"></script>
+  <script defer src="lib/gsap.min.js?v=20261216b"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261216b"></script>
+  <script defer src="lib/manifest.js?v=20261216b"></script>
+  <script defer src="main.js?v=20261216b"></script>
 </body>
 </html>
