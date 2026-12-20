@@ -206,8 +206,9 @@ p { margin: 0 0 1em; }
 .mark-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mark-glow { filter: blur(18px); opacity: .5; transform: translate(0, 24px) scale(.96); }
 .mark-depth { transform: translate(22px, 22px); opacity: .9; }
-.mark-scene .sc-ships-a { animation: lane-left 90s linear infinite; }
-.mark-scene .sc-ships-b { animation: lane-left 140s linear infinite; }
+/* Cada vehículo avanza hacia donde mira: barcos y carril inferior a la derecha (circulación por la derecha), carril superior y tren a la izquierda */
+.mark-scene .sc-ships-a { animation: lane-right 90s linear infinite; }
+.mark-scene .sc-ships-b { animation: lane-right 140s linear infinite; }
 .mark-scene .sc-road-a { animation: lane-left 26s linear infinite; }
 .mark-scene .sc-road-b { animation: lane-right 32s linear infinite; }
 .mark-scene .sc-rail { animation: lane-left 48s linear infinite; }
@@ -222,6 +223,17 @@ p { margin: 0 0 1em; }
 .js .mark-depth { animation-delay: 120ms; }
 .js .mark-glow { animation-delay: 220ms; }
 @keyframes mark-in { from { opacity: 0; } }
+
+/* Escritorio: texto y logo en columnas separadas, sin solaparse */
+@media (min-width: 980px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: clamp(32px, 4vw, 72px); }
+  .hero-text { grid-column: 1; grid-row: 1; }
+  .hero-title { font-size: clamp(40px, 4.3vw, 72px); }
+  .hero-mark {
+    position: relative; grid-column: 2; grid-row: 1; right: auto; top: auto;
+    width: calc(100% + clamp(0px, (100vw - 1200px) * .2, 60px)); transform: none; justify-self: start;
+  }
+}
 
 @media (max-width: 979px) {
   .hero { min-height: auto; padding-top: calc(84px + 8px); }
