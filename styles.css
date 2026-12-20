@@ -224,17 +224,6 @@ p { margin: 0 0 1em; }
 .js .mark-glow { animation-delay: 220ms; }
 @keyframes mark-in { from { opacity: 0; } }
 
-/* Escritorio: texto y logo en columnas separadas, sin solaparse */
-@media (min-width: 980px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: clamp(32px, 4vw, 72px); }
-  .hero-text { grid-column: 1; grid-row: 1; }
-  .hero-title { font-size: clamp(40px, 4.3vw, 72px); }
-  .hero-mark {
-    position: relative; grid-column: 2; grid-row: 1; right: auto; top: auto;
-    width: calc(100% + clamp(0px, (100vw - 1200px) * .2, 60px)); transform: none; justify-self: start;
-  }
-}
-
 @media (max-width: 979px) {
   .hero { min-height: auto; padding-top: calc(84px + 8px); }
   .hero-inner { padding-bottom: 56px; }
