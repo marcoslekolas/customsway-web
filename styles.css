@@ -206,7 +206,15 @@ p { margin: 0 0 1em; }
 .mark-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mark-glow { filter: blur(18px); opacity: .5; transform: translate(0, 24px) scale(.96); }
 .mark-depth { transform: translate(22px, 22px); opacity: .9; }
-.mark-photo { opacity: .92; image-rendering: auto; }
+.mark-scene .sc-ships-a { animation: lane-left 90s linear infinite; }
+.mark-scene .sc-ships-b { animation: lane-left 140s linear infinite; }
+.mark-scene .sc-road-a { animation: lane-left 26s linear infinite; }
+.mark-scene .sc-road-b { animation: lane-right 32s linear infinite; }
+.mark-scene .sc-rail { animation: lane-left 48s linear infinite; }
+.mark-scene .sc-waves { animation: waves 6s linear infinite; }
+@keyframes lane-left { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+@keyframes lane-right { from { transform: translateX(-200px); } to { transform: translateX(0); } }
+@keyframes waves { to { transform: translateX(-14px); } }
 .mark-edge path { stroke-dasharray: 100; stroke-dashoffset: 0; }
 .js .mark-edge path { stroke-dashoffset: 100; animation: edge-draw 1.6s 200ms var(--ease-in-out) forwards; }
 @keyframes edge-draw { to { stroke-dashoffset: 0; } }
@@ -419,6 +427,7 @@ p { margin: 0 0 1em; }
   .js .mark-edge path { animation: none; stroke-dashoffset: 0; }
   .btn:active { transform: none; }
   .glow { animation: none; }
+  .mark-scene * { animation: none !important; }
   .marquee-track { animation-duration: 90s; }
   .map, .map:hover, .map:hover img { transform: none; }
 }
