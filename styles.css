@@ -189,10 +189,8 @@ p { margin: 0 0 1em; }
 .hero-title { font-size: clamp(38px, 5.6vw, 80px); font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 10px 40px rgba(0, 10, 40, .45); }
 .hero-title .hl {
   display: block;
-  background: linear-gradient(90deg, #fff 0%, var(--cyan) 70%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-lead { margin-top: 26px; font-size: clamp(17px, 1.4vw, 20px); max-width: 46ch; color: rgba(255,255,255,.88); }
+.hero-lead { margin-top: 26px; font-size: clamp(17px, 1.4vw, 20px); max-width: 40ch; color: rgba(255,255,255,.88); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 
 /* El símbolo CW como forma principal: la vista aérea vive dentro del logo */
@@ -255,7 +253,6 @@ p { margin: 0 0 1em; }
   border-left: 4px solid transparent; border-image: var(--grad) 1; border-image-slice: 0 0 0 1;
   transition: transform 250ms var(--ease), background-color 200ms ease;
 }
-@media (hover: hover) and (pointer: fine) { .pillars li:hover { transform: translateX(4px); background: #eaf6fa; } }
 .pillars strong { color: var(--navy); font-size: 17px; }
 .pillars span { color: var(--muted); font-size: 15px; }
 
@@ -265,36 +262,17 @@ p { margin: 0 0 1em; }
   background: linear-gradient(180deg, #eef5f9 0%, #f6fafc 100%);
   clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
 }
-.cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1020px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-.cards { perspective: 1200px; }
+.cards { display: grid; grid-template-columns: 1fr; column-gap: clamp(40px, 6vw, 96px); border-top: 2px solid var(--navy); }
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 .card {
-  position: relative; background: #fff; border-radius: var(--radius); padding: 34px 30px 30px;
-  border: 1px solid rgba(223,230,238,.8); overflow: clip;
-  box-shadow: 0 1px 2px rgba(0,32,91,.04), 0 8px 24px rgba(0,32,91,.06), 0 24px 48px -12px rgba(0,32,91,.10);
-  transform-style: preserve-3d; will-change: transform;
-  transition: box-shadow 300ms var(--ease), border-color 200ms ease;
+  display: grid; grid-template-columns: 28px 1fr; column-gap: 18px; align-items: start;
+  padding: 28px 0 30px; border-bottom: 1px solid #cfdbe6;
 }
-.card::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 250ms ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(5,195,221,.14), transparent 45%);
-}
-.card:hover::after { opacity: 1; }
-.card::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--grad);
-  transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease);
-}
-.card:hover { box-shadow: 0 2px 4px rgba(0,32,91,.05), 0 20px 40px rgba(0,32,91,.12), 0 40px 80px -20px rgba(3,129,168,.30); border-color: transparent; }
-@media (hover: hover) and (pointer: fine) { .card:not([data-tilt]):hover { transform: translateY(-4px); } }
-.card:hover::before { transform: scaleX(1); }
-.card-icon {
-  width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
-  background: var(--grad); margin-bottom: 24px; box-shadow: 0 10px 24px rgba(3, 129, 168, .35), inset 0 1px 0 rgba(255,255,255,.35); transform: translateZ(30px);
-}
-.card-icon svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.card h3 { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
-.card p { color: var(--muted); font-size: 15.5px; margin: 0; }
+.card { grid-template-rows: auto 1fr; }
+.card-icon { grid-row: 1 / 3; padding-top: 3px; }
+.card-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--mid); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.01em; }
+.card p { color: var(--muted); font-size: 16px; margin: 0; max-width: 46ch; }
 
 /* ----- Método (ruta) ----- */
 .method { padding: calc(var(--section) - 20px) 0 var(--section); margin-top: -40px; background: radial-gradient(ellipse at 20% 0%, #0a3a7a 0%, var(--navy) 55%); color: #fff; position: relative; overflow: clip; }
@@ -359,8 +337,8 @@ p { margin: 0 0 1em; }
 .office-alt { background: #fff; border-style: dashed; }
 .office-alt p { margin: 0; }
 .link-arrow { font-weight: 700; color: var(--mid); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-.link-arrow::after { content: "→"; transition: transform 200ms var(--ease); }
-@media (hover: hover) and (pointer: fine) { .link-arrow:hover::after { transform: translateX(4px); } }
+.link-arrow { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.link-arrow:hover { color: var(--navy); }
 .map { margin: 0; border-radius: var(--radius-lg); overflow: clip; background: var(--navy); box-shadow: 0 30px 60px rgba(0, 32, 91, .22), 0 60px 120px -30px rgba(3,129,168,.35); transform: perspective(1400px) rotateY(-4deg); transition: transform 600ms var(--ease-in-out); }
 @media (hover: hover) and (pointer: fine) { .map:hover { transform: perspective(1400px) rotateY(0deg); } .map:hover img { transform: scale(1.03); } }
 .map img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 45%; transition: transform 600ms var(--ease); }
@@ -375,7 +353,7 @@ p { margin: 0 0 1em; }
 .contact-copy > p:not(.eyebrow) { margin-top: 24px; color: rgba(255,255,255,.85); font-size: clamp(17px, 1.3vw, 19px); max-width: 42ch; }
 .contact-lines { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; }
 .contact-lines li { display: grid; gap: 2px; }
-.contact-lines span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); font-weight: 700; }
+.contact-lines span { font-size: 14px; color: var(--cyan); font-weight: 700; }
 .contact-lines a { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; text-decoration: none; }
 .contact-lines a:hover { color: var(--cyan); }
 
@@ -402,10 +380,10 @@ p { margin: 0 0 1em; }
 .footer-grid { display: grid; gap: 36px; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .site-footer img { width: 250px; margin-bottom: 16px; }
-.site-footer h3 { color: #fff; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+.site-footer h3 { color: #fff; font-size: 16px; margin-bottom: 10px; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: var(--cyan); }
-.footer-legal { font-size: 13px; letter-spacing: .1em; }
+.footer-legal { font-size: 14px; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
 .footer-bottom nav { display: flex; gap: 22px; }
 
@@ -418,13 +396,13 @@ p { margin: 0 0 1em; }
 .legal-page .todo { background: #fff6d6; color: #6b5200; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
 
 /* ----- Reveal (contenido visible sin JS) ----- */
-.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
-.js .reveal.is-in { opacity: 1; transform: none; }
+.js .hero .reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.js .hero .reveal.is-in { opacity: 1; transform: none; }
 .reveal[data-split] { opacity: 1; transform: none; }
 
 /* Solo efectos intrusivos se desactivan con reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal { transform: none; transition: opacity 300ms ease; }
+  .js .hero .reveal { transform: none; transition: opacity 300ms ease; }
   .js .mark-edge path { animation: none; stroke-dashoffset: 0; }
   .btn:active { transform: none; }
   .glow { animation: none; }
